@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: vending
+  
+  datasource:
+    url: jdbc:h2:mem:vendingdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=5m
+
+vending:
+  machine:
+    transaction-timeout-seconds: 60
+    low-stock-threshold: 5
+    min-change-reserve: 1000
+
+logging:
+  level:
+    com.sabya.vending: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
